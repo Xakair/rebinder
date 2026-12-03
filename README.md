@@ -8,15 +8,16 @@ I use Rebinder to convert PDFs into reflowable EPUBs so I can read them comforta
 
 ![A paragraph from Planning for Freedom split across two scanned PDF pages on the left and reflowed as one paragraph in the EPUB on the right](assets/planning-for-freedom-comparison.png)
 
+## System requirements for PDF conversion
+
+- **Python:** Python 3.12 recommended. [uv](https://docs.astral.sh/uv/) is optional and can install Python 3.12 for Rebinder.
+- **GPU:** A Vulkan-capable AMD, NVIDIA, or Intel GPU on Windows or Linux, or Apple Silicon with Metal on macOS.
+- **GPU memory:** Budget about 4 GiB of free GPU memory for GLM-OCR. This estimate uses the default four-page concurrency. A 6 GB dedicated GPU gives you room for desktop use. A 4 GB card has not been tested.
+- **Storage:** Allow at least 3 GB for the tools and models, plus space for your books and OCR cache.
+
+Installation and conversion on Linux and macOS are unverified.
+
 ## Get started
-
-You need Python 3 and a GPU:
-- **Windows and Linux:** any recent AMD, NVIDIA or Intel GPU (Vulkan).
-- **macOS:** Apple Silicon (Metal).
-
-The installer targets Linux and macOS, but installation and conversion are unverified on both platforms.
-
-[uv](https://docs.astral.sh/uv/) is recommended but optional.
 
 **1. Install** (about 2.7 GB):
 
