@@ -59,7 +59,7 @@ Open `my book.work/report.html`. If you've already converted the book, add `--no
 | To fix | Do this |
 |---|---|
 | A page | Copy `glm/p0042.md` to `edits/p0042.md` in the work folder and correct it |
-| A word that's wrong everywhere | Add `wrong => right` to `corrections.txt` |
+| A word that's wrong everywhere | Add `wrong => right` to `corrections.txt` in the book's work folder |
 | Title, author or chapters | Edit `book.json` |
 
 Then rebuild in seconds without re-reading the scans:
