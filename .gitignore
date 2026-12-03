@@ -1,0 +1,21 @@
+# Runtime tools and models (~2.7 GB): llama.cpp, GLM-OCR, layout model, Python venv, epubcheck.
+# See "What's in tools\" in README.md to set them up again.
+tools/
+
+# Converted books and their work folders (page caches, reports, server logs)
+books/
+*.work/
+*.epub
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Logs and editor / OS clutter
+*.log
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini

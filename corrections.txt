@@ -1,0 +1,8 @@
+# Global corrections, applied to every book converted from PDF.
+# One rule per line:   wrong => right
+# Whole words only for rules that start/end with a letter. Lines starting with # are ignored.
+# A book can have its own corrections.txt in its work folder (same format).
+#
+# Examples:
+# Bohm-Bawerk => Böhm-Bawerk
+# Pelerin => Pèlerin

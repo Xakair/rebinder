@@ -1,0 +1,113 @@
+@namespace "http://www.w3.org/1999/xhtml";
+
+@page {
+	margin-top: 1em;
+	margin-bottom: 1em;
+}
+
+body
+{
+	margin-left: 5%;
+	margin-right: 5%;
+}
+
+h1, h2, h3, h4 {
+	text-align: center;
+	text-indent: 0;
+}
+
+
+.index, .ref, .tocone, .negindent, .appendixone, .biblio {
+	text-indent: -30px;
+	margin-left: 30px;
+}
+
+.indextwo, .reftwo, .toctwo, .appendixtwo, .bibliotwo, .negindenttwo {
+	text-indent: -30px;
+	margin-left: 60px;
+}
+
+.indexthree, .tocthree, .appendixthree {
+	text-indent: -30px;
+	margin-left: 90px;
+}
+
+.indexfour {
+	text-indent: -30px;
+	margin-left: 120px;
+}
+
+p {
+	margin-top: 0;
+	margin-bottom: 0;
+	line-height: 1.2em;
+	text-align: justify;
+	text-indent: 2em;
+}
+
+blockquote {
+	margin-top: 1em;
+	margin-bottom: 1em;
+	margin-left: 10%;
+	margin-right: 10%;
+}
+
+.margintop {
+	margin-top: 1em;
+}
+
+.noindent {
+	text-indent: 0;
+}
+
+.right {
+	text-indent: 0;
+	text-align: right;
+}
+
+.center {
+	text-indent: 0;
+	text-align: center;
+}
+
+hr {
+	margin-left: 0%;
+	width: 30%; 
+}
+
+table {
+	margin-top: 1em;
+	margin-bottom: 1em;
+}
+
+.italics {
+	font-style: italic;
+}
+
+.bold {
+	font-weight: bold;
+}
+
+.smallcaps {
+	font-weight: bold;
+	font-variant: small-caps;
+}
+
+/*This book only CSS*/
+
+h2 {
+	font-style: italic;
+}
+
+.bigmargintop {
+	margin-top: 4em;
+}
+/*Converter additions*/
+
+img {
+	max-width: 100%;
+}
+
+blockquote p {
+	text-indent: 0;
+}
