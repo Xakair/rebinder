@@ -72,7 +72,7 @@ def _depth(nav):
     return 0 if not nav else 1 + max(_depth(p.children) for p in nav)
 
 
-def write_epub(book: Book, out_path):
+def write_epub(book: Book, out_path, *, stylesheet: str | None = None):
     files = []        # (zip path, bytes/str, media type, manifest id or None)
     spine = []        # manifest ids
     guide = []
@@ -126,8 +126,9 @@ def write_epub(book: Book, out_path):
         ext = name.rsplit(".", 1)[-1].lower()
         files.append((f"OEBPS/Images/{name}", data, MEDIA.get(ext, "application/octet-stream"), "img_" + name))
 
-    css = (TEMPLATE / "stylesheet.css").read_text("utf-8")
-    files.append(("OEBPS/Styles/stylesheet.css", css, "text/css", "stylesheet.css"))
+    if stylesheet is None:
+        stylesheet = (TEMPLATE / "stylesheet.css").read_text("utf-8")
+    files.append(("OEBPS/Styles/stylesheet.css", stylesheet, "text/css", "stylesheet.css"))
 
     uid = f"urn:uuid:{book.identifier}"
     ncx = f"""<?xml version="1.0" encoding="utf-8"?>

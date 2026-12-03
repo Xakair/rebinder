@@ -11,6 +11,7 @@ Examples:
   python rebinder.py book.pdf --no-ocr --report     rebuild and generate a report from cached OCR
   python rebinder.py book.pdf --redo-pages 40,41    read pages 40 and 41 again
   python rebinder.py messy.epub                     restyle as messy_clean.epub
+  python rebinder.py book.pdf --stylesheet my.css   use a custom EPUB stylesheet
 
 Run python install.py to set up the conversion tools.
 """
@@ -93,11 +94,18 @@ def main():
     ap.add_argument("--subtitle", help="set the book subtitle")
     ap.add_argument("--author", help="set the book author")
     ap.add_argument("--cover", help="cover image file (jpg/png) instead of rendering the first page")
+    ap.add_argument("--stylesheet", type=Path, metavar="CSS", help="use a custom UTF-8 CSS file in the output EPUB")
     args = ap.parse_args()
     inp = Path(args.input).resolve()
     is_epub = inp.suffix.lower() == ".epub"
     if is_epub and args.report:
         ap.error("--report requires PDF input")
+    stylesheet = None
+    if args.stylesheet is not None:
+        try:
+            stylesheet = args.stylesheet.read_text(encoding="utf-8")
+        except (OSError, UnicodeError) as exc:
+            ap.error(f"cannot read stylesheet {args.stylesheet}: {exc}")
     use_tool_python()
 
     try:
@@ -114,7 +122,7 @@ def main():
     if is_epub:
         from b2e import epubsrc, writer
         book, notes = epubsrc.load(inp, title=args.title, author=args.author, subtitle=args.subtitle, cover=args.cover)
-        writer.write_epub(book, out)
+        writer.write_epub(book, out, stylesheet=stylesheet)
         for n in notes:
             print("  note:", n)
         print(f"Wrote {out}")
@@ -152,7 +160,7 @@ def main():
     with progress.step("Assembling chapters and writing EPUB"):
         book, info = assemble.build_book(src, cfg, work, plan)
         bookcfg.save(work, cfg)
-        writer.write_epub(book, out)
+        writer.write_epub(book, out, stylesheet=stylesheet)
     check = None
     if args.epubcheck:
         with progress.step("Checking with epubcheck"):

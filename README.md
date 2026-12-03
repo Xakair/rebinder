@@ -69,6 +69,16 @@ Then rebuild in seconds without re-reading the scans:
 python rebinder.py "my book.pdf" --no-ocr
 ```
 
+## Customize the EPUB stylesheet
+
+Edit [the bundled stylesheet](b2e/template/stylesheet.css) to change the default appearance of future conversions. You can also copy it, adjust the typography or spacing, and use that copy for one conversion.
+
+```
+python rebinder.py "my book.pdf" --stylesheet "my style.css"
+```
+
+The option also works with EPUB input. Use a self-contained UTF-8 CSS file, since Rebinder embeds the stylesheet itself. To restyle a PDF you've already converted, add `--no-ocr` to reuse the cached text.
+
 ## Useful options
 
 ```
@@ -76,6 +86,7 @@ python rebinder.py "my book.pdf" --no-ocr
 --redo-pages 40,41    re-read pages
 -o out/book.epub      choose the output path
 --title --author      set the metadata
+--stylesheet FILE     use custom CSS in the output EPUB
 --report              write the optional OCR review report for a PDF
 --epubcheck           validate the EPUB (optional; needs Java and: python install.py --epubcheck)
 ```
